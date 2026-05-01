@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>My Dashboard - SUDHAKAR TECH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --orange-500: #F97316;
+      --orange-600: #EA580C;
+      --orange-400: #FB923C;
+      --orange-300: #FED7AA;
+      --orange-100: #FFEDD5;
+      --orange-50: #FFF7ED;
+      --white: #FFFFFF;
+      --gray-900: #1F2937;
+      --gray-700: #4B5563;
+      --gray-200: #E5E7EB;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 15px -3px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+      --radius-xl: 32px;
+      --radius-lg: 20px;
+      --transition: all 0.3s ease;
+    }
+    body {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      background: linear-gradient(135deg, #FFF9F0 0%, #FFFFFF 100%);
+      color: var(--gray-900);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    /* Navbar */
+    .navbar {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--orange-500);
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--orange-500), #D97706);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo i {
+      background: none;
+      color: var(--orange-500);
+    }
+    .nav-links a {
+      text-decoration: none;
+      margin-left: 1.8rem;
+      color: var(--gray-700);
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .nav-links a:hover {
+      color: var(--orange-500);
+    }
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .btn-primary {
+      background: linear-gradient(105deg, var(--orange-500), var(--orange-600));
+      color: white;
+      box-shadow: 0 4px 12px rgba(249,115,22,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(249,115,22,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--orange-500);
+      color: var(--orange-500);
+    }
+    .btn-outline:hover {
+      background: var(--orange-50);
+      transform: translateY(-2px);
+    }
+    /* Welcome Card */
+    .welcome-card {
+      background: linear-gradient(135deg, var(--orange-500), #EA580C);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      margin: 2rem 0;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .welcome-text h1 {
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+    }
+    .avatar-large {
+      background: white;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--orange-500);
+      box-shadow: var(--shadow-md);
+    }
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .stat-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      border: 1px solid var(--orange-100);
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--orange-400);
+      box-shadow: var(--shadow-md);
+    }
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--orange-500);
+    }
+    /* Profile Card */
+    .profile-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--orange-100);
+    }
+    .profile-row {
+      display: flex;
+      margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .profile-label {
+      width: 140px;
+      font-weight: 600;
+      color: var(--orange-500);
+    }
+    /* Edit form */
+    .edit-form {
+      background: var(--orange-50);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-top: 1rem;
+      display: none;
+    }
+    .edit-form input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      margin: 0.5rem 0;
+      border: 1px solid var(--gray-200);
+      border-radius: 48px;
+    }
+    .edit-form input:focus {
+      outline: none;
+      border-color: var(--orange-500);
+    }
+    /* Order items */
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .order-card {
+      background: var(--orange-50);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      transition: var(--transition);
+    }
+    .order-card:hover {
+      background: #FFE4CC;
+      transform: translateX(5px);
+    }
+    .order-status {
+      background: var(--orange-500);
+      color: white;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    footer {
+      background: linear-gradient(135deg, #1A1A1A, #2D2D2D);
+      color: #E5E7EB;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .profile-label { width: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo"><i class="fas fa-tractor"></i><span>SUDHAKAR TECH</span></div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="offers.html">Offers</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="profile.html" style="color: var(--orange-500);">Profile</a>
+        <a href="order.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Welcome Banner -->
+    <div class="welcome-card">
+      <div class="welcome-text">
+        <h1 id="welcomeName">Welcome, Farmer!</h1>
+        <p><i class="fas fa-calendar-alt"></i> Member since <span id="memberSince">-</span></p>
+      </div>
+      <div class="avatar-large">
+        <i class="fas fa-user-astronaut"></i>
+      </div>
+    </div>
+
+    <!-- Stats Dashboard -->
+    <div class="stats-grid">
+      <div class="stat-card"><i class="fas fa-shopping-bag" style="font-size:2rem; color:var(--orange-500);"></i><div class="stat-number" id="totalOrders">0</div><p>Total Orders</p></div>
+      <div class="stat-card"><i class="fas fa-rupee-sign" style="font-size:2rem; color:var(--orange-500);"></i><div class="stat-number" id="totalSpent">₹0</div><p>Lifetime Spent</p></div>
+      <div class="stat-card"><i class="fas fa-truck" style="font-size:2rem; color:var(--orange-500);"></i><div class="stat-number" id="deliveredCount">0</div><p>Delivered</p></div>
+      <div class="stat-card"><i class="fas fa-star" style="font-size:2rem; color:var(--orange-500);"></i><div class="stat-number" id="reviewsCount">0</div><p>Reviews Given</p></div>
+    </div>
+
+    <!-- Profile Information -->
+    <div class="profile-card" id="profileViewCard">
+      <h3><i class="fas fa-user-circle"></i> Profile Details</h3>
+      <div class="profile-row"><div class="profile-label">Full Name</div><div id="viewName">-</div></div>
+      <div class="profile-row"><div class="profile-label">Email Address</div><div id="viewEmail">-</div></div>
+      <div class="profile-row"><div class="profile-label">Phone Number</div><div id="viewPhone">-</div></div>
+      <div class="profile-row"><div class="profile-label">Joined On</div><div id="viewJoinDate">-</div></div>
+      <button id="editProfileBtn" class="btn btn-outline"><i class="fas fa-pen"></i> Edit Profile</button>
+    </div>
+
+    <!-- Edit Form (hidden) -->
+    <div id="editForm" class="edit-form">
+      <h3><i class="fas fa-edit"></i> Edit Your Info</h3>
+      <input type="text" id="editName" placeholder="Full Name">
+      <input type="tel" id="editPhone" placeholder="Phone Number">
+      <button id="saveProfileBtn" class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+      <button id="cancelEditBtn" class="btn btn-outline" style="margin-left:0.5rem;">Cancel</button>
+    </div>
+
+    <!-- Recent Orders -->
+    <h2><i class="fas fa-history"></i> Recent Orders</h2>
+    <div id="ordersContainer" class="order-list">
+      <div class="order-card">Loading orders...</div>
+    </div>
+
+    <!-- Logout -->
+    <div style="text-align: center; margin: 2rem 0;">
+      <button id="logoutBtn" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 SUDHAKAR TECH – Empowering Indian Agriculture</p>
+    <p><a href="privacy.html" style="color: var(--orange-400);">Privacy</a> | <a href="terms.html" style="color: var(--orange-400);">Terms</a></p>
+  </footer>
+
+  <script>
+    // Utility functions
+    function getStorage(key, defaultValue = {}) {
+      const data = localStorage.getItem(key);
+      return data ? JSON.parse(data) : defaultValue;
+    }
+    function setStorage(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+    function getCurrentUser() {
+      return JSON.parse(localStorage.getItem('currentUser'));
+    }
+
+    const user = getCurrentUser();
+    if (!user) {
+      window.location.href = 'login.html';
+    }
+
+    // Load user data from users.json
+    let usersData = getStorage('users', { users: [] });
+    let currentUserData = usersData.users.find(u => u.id === user.id);
+    if (!currentUserData) currentUserData = { ...user, phone: '', createdAt: new Date().toISOString() };
+
+    // Load orders
+    const orders = getStorage('orders', { orders: [] });
+    const userOrders = orders.orders.filter(o => o.userId === user.id);
+    const totalOrders = userOrders.length;
+    const totalSpent = userOrders.reduce((sum, o) => sum + o.total, 0);
+    const deliveredCount = userOrders.filter(o => o.status === 'confirmed' || o.status === 'delivered').length;
+    const reviewsCount = getStorage('feedback', { feedbacks: [] }).feedbacks.filter(f => f.userId === user.id).length;
+
+    // Update stats
+    document.getElementById('totalOrders').innerText = totalOrders;
+    document.getElementById('totalSpent').innerHTML = `₹${totalSpent.toLocaleString()}`;
+    document.getElementById('deliveredCount').innerText = deliveredCount;
+    document.getElementById('reviewsCount').innerText = reviewsCount;
+    document.getElementById('welcomeName').innerText = `Hello, ${currentUserData.name || 'Farmer'}!`;
+    document.getElementById('memberSince').innerText = currentUserData.createdAt ? new Date(currentUserData.createdAt).toLocaleDateString() : '2025';
+    document.getElementById('viewName').innerText = currentUserData.name || '-';
+    document.getElementById('viewEmail').innerText = currentUserData.email;
+    document.getElementById('viewPhone').innerText = currentUserData.phone || 'Not added';
+    document.getElementById('viewJoinDate').innerText = currentUserData.createdAt ? new Date(currentUserData.createdAt).toLocaleDateString() : 'N/A';
+
+    // Edit profile logic
+    const profileCard = document.getElementById('profileViewCard');
+    const editFormDiv = document.getElementById('editForm');
+    const editBtn = document.getElementById('editProfileBtn');
+    const cancelBtn = document.getElementById('cancelEditBtn');
+    editBtn.addEventListener('click', () => {
+      document.getElementById('editName').value = currentUserData.name || '';
+      document.getElementById('editPhone').value = currentUserData.phone || '';
+      profileCard.style.display = 'none';
+      editFormDiv.style.display = 'block';
+    });
+    cancelBtn.addEventListener('click', () => {
+      profileCard.style.display = 'block';
+      editFormDiv.style.display = 'none';
+    });
+    document.getElementById('saveProfileBtn').addEventListener('click', () => {
+      const newName = document.getElementById('editName').value.trim();
+      const newPhone = document.getElementById('editPhone').value.trim();
+      if (!newName) return alert('Name cannot be empty');
+      currentUserData.name = newName;
+      currentUserData.phone = newPhone;
+      const idx = usersData.users.findIndex(u => u.id === currentUserData.id);
+      if (idx !== -1) usersData.users[idx] = currentUserData;
+      setStorage('users', usersData);
+      localStorage.setItem('currentUser', JSON.stringify({ id: currentUserData.id, name: currentUserData.name, email: currentUserData.email, role: currentUserData.role }));
+      location.reload();
+    });
+
+    // Render orders
+    const ordersContainer = document.getElementById('ordersContainer');
+    if (userOrders.length === 0) {
+      ordersContainer.innerHTML = '<div class="order-card" style="justify-content:center;">📦 No orders yet. <a href="products.html" style="color:var(--orange-500);">Start shopping →</a></div>';
+    } else {
+      ordersContainer.innerHTML = userOrders.slice(0, 5).map(order => `
+        <div class="order-card">
+          <div><strong>Order #${order.id}</strong><br><small>${new Date(order.date).toLocaleDateString()}</small></div>
+          <div>₹${order.total.toLocaleString()}</div>
+          <div><span class="order-status">${order.status}</span></div>
+          <button class="btn btn-outline" style="padding:0.2rem 0.8rem;" onclick="viewItems('${order.id}')">View</button>
+        </div>
+      `).join('');
+    }
+
+    window.viewItems = function(orderId) {
+      const order = orders.orders.find(o => o.id == orderId);
+      if (order && order.items) {
+        let items = order.items.map(i => `${i.name} x 1 - ₹${i.price}`).join('\n');
+        alert(`Order #${orderId}\nTotal: ₹${order.total}\nItems:\n${items}`);
+      } else {
+        alert('No item details available.');
+      }
+    };
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('currentUser');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

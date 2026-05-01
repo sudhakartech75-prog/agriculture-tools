@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - SUDHAKAR TECH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --orange-500: #F97316;
+      --orange-600: #EA580C;
+      --orange-400: #FB923C;
+      --orange-50: #FFF7ED;
+      --white: #FFFFFF;
+      --gray-900: #1F2937;
+      --gray-700: #4B5563;
+      --gray-200: #E5E7EB;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --radius-lg: 24px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    body {
+      font-family: 'Poppins', 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--gray-900);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    /* Navbar */
+    .navbar {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-sm);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--orange-500);
+    }
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--orange-500), #D97706);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo i {
+      background: none;
+      color: var(--orange-500);
+      font-size: 1.8rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      margin-left: 1.8rem;
+      color: var(--gray-700);
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .nav-links a:hover {
+      color: var(--orange-500);
+    }
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(105deg, var(--orange-500), var(--orange-600));
+      color: white;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(249,115,22,0.4);
+    }
+    /* Hero with farmer image */
+    .hero {
+      position: relative;
+      background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.6)),
+                  url('https://images.pexels.com/photos/158118/farmer-agriculture-farm-plantation-158118.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-position: center 30%;
+      padding: 4rem 2rem;
+      text-align: center;
+      color: white;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    /* Cards */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      border: 1px solid var(--gray-200);
+      text-align: center;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--orange-400);
+      box-shadow: 0 20px 30px -10px rgba(249,115,22,0.15);
+    }
+    .card i {
+      font-size: 2.5rem;
+      color: var(--orange-500);
+      margin-bottom: 1rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .team-member {
+      text-align: center;
+    }
+    .team-member img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--orange-500);
+      margin-bottom: 1rem;
+    }
+    footer {
+      background: linear-gradient(135deg, #1A1A1A, #2D2D2D);
+      color: #E5E7EB;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+    footer a {
+      color: var(--orange-400);
+      text-decoration: none;
+    }
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fas fa-tractor"></i>
+        <span>SUDHAKAR TECH</span>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="offers.html">Offers</a>
+        <a href="about.html" style="color: var(--orange-500);">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+        <a href="order.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>About SUDHAKAR TECH</h1>
+      <p>Empowering Indian farmers with technology, trust, and high-quality agricultural solutions since 2015.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- Our Story -->
+    <div class="card" style="text-align: left; margin: 2rem 0;">
+      <h2><i class="fas fa-leaf" style="color: var(--orange-500);"></i> Our Journey</h2>
+      <p style="margin-top: 1rem;">SUDHAKAR TECH was founded with a single vision: to make modern agricultural equipment accessible to every farmer in India. Starting from a small workshop in rural Maharashtra, we have grown into a trusted name across 12 states, serving over 15,000 farmers. Our direct partnerships with manufacturers and a deep understanding of local farming needs allow us to offer premium tools at affordable prices.</p>
+      <p style="margin-top: 1rem;">We believe that the right equipment can transform a farmer’s livelihood – increasing yields, reducing manual labour, and ensuring food security for the nation. Every product we sell is tested for Indian soil and weather conditions.</p>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+      <div class="card">
+        <i class="fas fa-bullseye"></i>
+        <h3>Our Mission</h3>
+        <p>To empower every Indian farmer with high-quality, affordable, and reliable agricultural tools and technology, while providing exceptional after-sales support and farm advisory.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-eye"></i>
+        <h3>Our Vision</h3>
+        <p>To become India’s most trusted agri-tech platform, bridging the gap between traditional farming and modern innovations, and contributing to a prosperous and self-reliant agricultural economy.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-hand-holding-heart"></i>
+        <h3>Our Values</h3>
+        <p>Integrity, farmer-first approach, transparency, continuous improvement, and environmental sustainability.</p>
+      </div>
+    </div>
+
+    <!-- Key Stats -->
+    <h2 style="text-align: center;">SUDHAKAR TECH by Numbers</h2>
+    <div class="stats-grid">
+      <div class="card"><i class="fas fa-smile"></i><h3>15,000+</h3><p>Happy Farmers</p></div>
+      <div class="card"><i class="fas fa-tractor"></i><h3>500+</h3><p>Equipment Models</p></div>
+      <div class="card"><i class="fas fa-map-marker-alt"></i><h3>12 States</h3><p>Presence Across India</p></div>
+      <div class="card"><i class="fas fa-star"></i><h3>98%</h3><p>Customer Satisfaction</p></div>
+    </div>
+
+    <!-- Leadership Team (placeholder images) -->
+    <h2 style="text-align: center;">Meet Our Leadership</h2>
+    <div class="team-grid">
+      <div class="team-member">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Founder">
+        <h3>Sudhakar </h3>
+        <p>Founder & CEO</p>
+        <p style="font-size:0.85rem;">20+ years in agri-equipment industry</p>
+      </div>
+      <div class="team-member">
+        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="COO">
+        <h3>thulasi</h3>
+        <p>manager & developer</p>
+        <p style="font-size:0.85rem;">Ex-John Deere, agri-tech specialist</p>
+      </div>
+      <div class="team-member">
+        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Head of Sales">
+        <h3>Akash royal</h3>
+        <p>software developer</p>
+        <p style="font-size:0.85rem;">Former progressive farmer himself</p>
+      </div>
+    </div>
+
+    <!-- Quality & Certifications -->
+    <div class="card" style="background: var(--orange-50);">
+      <i class="fas fa-certificate"></i>
+      <h3>Certified Quality</h3>
+      <p>All our products are ISO 9001:2015 certified and come with a minimum 1-year warranty. We partner with leading manufacturers who adhere to strict quality standards.</p>
+    </div>
+
+    <!-- Call to Action -->
+    <div style="text-align: center; margin: 3rem 0;">
+      <a href="contact.html" class="btn btn-primary"><i class="fas fa-envelope"></i> Get in Touch</a>
+      <a href="products.html" class="btn btn-outline" style="margin-left: 1rem;"><i class="fas fa-store"></i> Explore Products</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 SUDHAKAR TECH – Empowering Indian Agriculture</p>
+      <p><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a> | <i class="fas fa-phone"></i> +91-9876543210</p>
+    </div>
+  </footer>
+
+  <button id="chatbotBtn" class="btn btn-primary" style="position: fixed; bottom: 2rem; right: 2rem; z-index: 99; padding: 0.8rem 1.2rem;">
+    <i class="fas fa-comment-dots"></i> Need Help?
+  </button>
+
+  <script>
+    document.getElementById('chatbotBtn')?.addEventListener('click', () => {
+      alert('SUDHAKAR TECH Support: Call +91-7569102060 or email support@sudhakartech.com');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+.navbar {
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--green-500);
+}
+
+.nav-links a {
+  text-decoration: none;
+  margin-left: 1.5rem;
+  color: var(--gray-700);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--blue-500);
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--green-50), var(--blue-50));
+  padding: 4rem 2rem;
+  text-align: center;
+  border-radius: 0 0 40px 40px;
+}
+
+.hero h1 {
+  background: linear-gradient(135deg, var(--green-500), var(--blue-500));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: 3rem;
+}
+
+.chatbot-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--green-500);
+  color: white;
+  border: none;
+  border-radius: 60px;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  z-index: 99;
+}

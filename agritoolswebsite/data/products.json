@@ -1,0 +1,34 @@
+{
+  "products": [
+    {
+      "id": "p1",
+      "name": "Power Sprayer 20L",
+      "price": 4599,
+      "category": "sprayer",
+      "image": "assets/images/products/sprayer.webp",
+      "youtubeUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+      "rating": 4.5,
+      "stock": 15
+    },
+    {
+      "id": "p2",
+      "name": "Mini Tractor 25HP",
+      "price": 285000,
+      "category": "tractor",
+      "image": "assets/images/products/tractor.webp",
+      "youtubeUrl": "",
+      "rating": 4.8,
+      "stock": 3
+    },
+    {
+      "id": "p3",
+      "name": "Cultivator 5-Tyne",
+      "price": 12500,
+      "category": "tillage",
+      "image": "assets/images/products/cultivator.webp",
+      "youtubeUrl": "",
+      "rating": 4.2,
+      "stock": 8
+    }
+  ]
+}

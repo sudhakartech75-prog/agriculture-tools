@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Request a Callback - AgriTools</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="header-placeholder"></div>
+  <div class="container">
+    <h1>Request a Call Back</h1>
+    <form id="call-request-form" class="auth-card">
+      <div class="form-group"><input type="text" id="crName" placeholder="Your Name" required></div>
+      <div class="form-group"><input type="tel" id="crPhone" placeholder="Phone Number" required></div>
+      <div class="form-group"><select id="crTime"><option>Morning (9-12)</option><option>Afternoon (12-4)</option><option>Evening (4-7)</option></select></div>
+      <button type="submit" class="btn btn-primary btn-block">Request Call</button>
+    </form>
+  </div>
+  <div id="footer-placeholder"></div>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/call-request.js"></script>
+</body>
+</html>

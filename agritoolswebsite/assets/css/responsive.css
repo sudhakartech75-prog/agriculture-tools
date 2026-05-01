@@ -1,0 +1,15 @@
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+  .navbar .nav-links {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: block;
+  }
+}
